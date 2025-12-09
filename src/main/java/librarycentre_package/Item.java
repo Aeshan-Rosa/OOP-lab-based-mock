@@ -1,15 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package librarycentre_package;
 
-public abstract class Item {
+public abstract class Item implements Comparable<Item> {
     
     //attributes - instance variables
     private String title;
     private String ISBN;
     private int publicationYear;
+
 
     // constructor
     public Item(String title, String ISBN) {
@@ -46,6 +44,11 @@ public abstract class Item {
     @Override
     public String toString(){
         return "Title: " + title + ", ISBN = " + ISBN + ", publication year: " + publicationYear; 
+    }
+
+    @Override
+    public int compareTo(Item other){
+        return Integer.compare(this.publicationYear,other.publicationYear);
     }
     
 }

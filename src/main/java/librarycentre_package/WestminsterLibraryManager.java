@@ -1,13 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package librarycentre_package;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 
 
@@ -24,7 +22,7 @@ public class WestminsterLibraryManager implements LibraryManager {
 
     @Override
     public boolean runMenu() {
-         boolean exit = false; // Exit flag
+        boolean exit = false; // Exit flag
         
         // Run console menu
         System.out.println("\n-- WESTMINSTER LIBRARY MANAGER CONSOLE MENU--");
@@ -36,10 +34,12 @@ public class WestminsterLibraryManager implements LibraryManager {
         System.out.println("To Display the list of item press 2");
         
         System.out.println("To Open GUI, press 3");
+
+        //question 2.7
+        System.out.println("To Edit title , press 4");
         
         
 
-        
         // Switch based on selected option
         Scanner s = new Scanner(System.in);
         int choice;
@@ -65,6 +65,10 @@ public class WestminsterLibraryManager implements LibraryManager {
             // GUI
             case 3:
                 this.runGUI();
+                break;
+
+            case 4:
+                this.editTitleItem();
                 break;
            
         }
@@ -156,10 +160,30 @@ public class WestminsterLibraryManager implements LibraryManager {
                     System.out.print("BOOK - ");
                 else if (item instanceof DVD)
                     System.out.print("DVD - ");
-                //add here teh code if you added teh class Megazine
-                
+                else if (item instanceof Magazine)
+                    System.out.print("Magazine - ");
+
                 System.out.println(item.toString());
             }
+            //question 3.1
+            //make a new Array list named Sorted list
+            ArrayList<Item> sortedList = new ArrayList<>();
+
+            //using a for loop put all the years into the sorted list
+            for (Item itm : itemList){
+                sortedList.add((Item) itm);
+            }
+
+            //sort the list using collections
+            Collections.sort(sortedList);
+
+            for (Item item : sortedList){
+                System.out.println(item + "");
+            }
+
+
+
+
         }
         else{
             System.out.println("There are no items in the system.");
@@ -170,6 +194,46 @@ public class WestminsterLibraryManager implements LibraryManager {
     public void runGUI() {
         ItemTableGUI table = new ItemTableGUI(itemList);
         table.setVisible(true);
+    }
+
+    //question 2.2
+    @Override
+    public void editTitleItem(){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter the ISBN : ");
+        String ISBNSearch = scanner.nextLine();
+
+        Item foundItem = null;
+
+        //search using for loop
+        for (Item itm : itemList) {
+            if (itm.getISBN().equals(ISBNSearch)) {
+                foundItem = itm;
+                break;
+            }
+            if (foundItem == null){
+                System.out.println("no such item");
+                return;
+            }
+        }
+
+        //question 2.4
+        System.out.println("Title : " + foundItem.getTitle());
+        System.out.println("publication year : " + foundItem.getPublicationYear());
+
+        if (foundItem instanceof Book ){
+            System.out.println("this is a book.");
+        }
+        else {System.out.println("this is a DVD.");}
+
+        //question 2.5
+        System.out.println("PLease enter the new title -");
+        String newTitle = scanner.nextLine();
+
+        //question 2.6
+        foundItem.setTitle(newTitle);
+
     }
     
 }

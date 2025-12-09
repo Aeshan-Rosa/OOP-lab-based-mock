@@ -1,13 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package librarycentre_package;
 
-/**
- *
- * @author b.villarini
- */
+
 public class DVD extends Item{
     
     // instance variable
